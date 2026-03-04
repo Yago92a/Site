@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>NoblePeak Digital</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: url("3.gif") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: -1;
+}
+
+#enter {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("2.gif") no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 10;
+    transition: opacity 1s ease;
+}
+
+#enter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+#enter span {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-shadow: 0 0 15px #ffffff;
+    font-weight: bold;
+}
+
+.container {
+    position: relative;
+}
+
+img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 25px #ffffff;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    margin: 15px 0 5px 0;
+    color: #ffffff;
+    letter-spacing: 3px;
+    animation: glowPulse 2.2s infinite ease-in-out;
+}
+
+@keyframes glowPulse {
+    0% { text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff; }
+    50% { text-shadow: 0 0 25px #ffffff, 0 0 45px #ffffff; }
+    100% { text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff; }
+}
+
+.subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+
+.links a {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 25px;
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid #ffffff;
+    border-radius: 12px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.links a:hover {
+    background: #ffffff;
+    color: black;
+    box-shadow: 0 0 15px #ffffff;
+}
+
+.audio-controls {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 20;
+}
+
+#volumeSlider {
+    width: 130px;
+    cursor: pointer;
+    accent-color: #ffffff;
+}
+
+button {
+    padding: 8px 14px;
+    background: rgba(0,0,0,0.35);
+    border: none;
+    color: #ffffff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.25s;
+    backdrop-filter: blur(6px);
+}
+
+button:hover {
+    background: rgba(255,255,255,0.15);
+}
+</style>
+</head>
+
+<body>
+
+<div id="enter"><span>Click to enter...</span></div>
+
+<audio id="music" autoplay>
+  <source src="4.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <img src="1.jpg">
+    <h1>NoblePeak Digital</h1>
+    <div class="subtitle">Exemplo de sites abaixo</div>
+
+    <div class="links">
+        <a href="https://yago92a.github.io/-YAGO92a/" target="_blank"> Apresentação de Perfil </a>
+        <a href="https://yago92a.github.io/Portifolio-Basico-/" target="_blank">Portfolio Basico</a>
+        <a href="https://yago92a.github.io/Portifolio-Avan-ado/index.html" target="_blank">Portfolio Avançado</a>
+        <a href="https://incandescent-hotteok-68f956.netlify.app/produtos" target="_blank">Site Basico</a>
+    </div>
+</div>
+
+<div class="audio-controls">
+    <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1">
+    <button id="muteBtn" onclick="toggleMusic()">🔊</button>
+</div>
+
+<script>
+const enterScreen = document.getElementById("enter");
+const music = document.getElementById("music");
+const muteBtn = document.getElementById("muteBtn");
+const volumeSlider = document.getElementById("volumeSlider");
+
+enterScreen.addEventListener("click", function(){
+    music.play();
+    enterScreen.style.opacity = "0";
+    setTimeout(() => { enterScreen.style.display = "none"; }, 1000);
+});
+
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+        muteBtn.textContent = "🔊";
+    } else {
+        music.pause();
+        muteBtn.textContent = "🔇";
+    }
+}
+
+volumeSlider.addEventListener("input", function () {
+    music.volume = this.value;
+});
+</script>
+
+</body>
+</html>
